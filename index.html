@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vineeth | Portfolio</title>
+<style>
+:root{--paper:#f3f5f7;--ink:#101a2e;--muted:#5a6578;--accent:#2d46ff;--card:#fff;--line:#d9dee6}
+@media (prefers-color-scheme:dark){:root{--paper:#0e1422;--ink:#eef1f7;--muted:#9aa5ba;--accent:#8ea0ff;--card:#161e30;--line:#27314a}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.05rem/1.6 system-ui,sans-serif}
+a{color:inherit}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:1000px;margin:auto;padding:1.2rem 1.5rem}
+.brand{font-weight:800;font-size:1.3rem;text-decoration:none}
+nav a{margin-left:1.2rem;text-decoration:none;color:var(--muted)}
+main,footer{max-width:1000px;margin:auto;padding:0 1.5rem}
+section{padding:3.5rem 0}
+h1{font-size:clamp(2.6rem,9vw,6rem);line-height:1.05;letter-spacing:-.03em;margin:0}
+h2{font-size:2.1rem;margin:0 0 1.5rem}
+h3{margin:0 0 .3rem}
+.hero p{max-width:34rem;color:var(--muted);margin:1.5rem 0 2rem}
+.btn{display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:.8rem 1.4rem;font:600 1rem system-ui;text-decoration:none;cursor:pointer}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:.3rem .9rem;cursor:pointer;font:inherit;font-size:.9rem}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.4rem;display:flex;flex-direction:column;gap:.7rem}
+.tags{color:var(--accent);font-size:.9rem}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem}
+.skills p{margin:0;color:var(--muted)}
+.mail{margin:0 0 1.5rem}
+.mail a{color:var(--accent);font-weight:600}
+form{display:grid;gap:1rem;max-width:520px}
+label{display:grid;gap:.3rem;font-weight:500}
+input,textarea{font:inherit;padding:.7rem;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+footer{padding:2rem 1.5rem;color:var(--muted);border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="#" class="brand">Vineeth</a>
+  <nav><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <h1>I build web apps<br>from database<br>to browser.</h1>
+    <p>Hi, I'm Vineeth, a developer who likes taking an idea all the way to a live website.</p>
+    <a class="btn" href="#projects">See my projects</a>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div><h3>Frontend</h3><p>HTML, CSS, JavaScript, React</p></div>
+      <div><h3>Backend</h3><p>Node.js, Express, REST APIs</p></div>
+      <div><h3>Data</h3><p>MongoDB, PostgreSQL, MySQL</p></div>
+      <div><h3>Tools</h3><p>Git, GitHub, Netlify, Vercel</p></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Say hello</h2>
+    <p class="mail">Email me at <a id="mail" href="#"></a></p>
+    <form id="form">
+      <label>Name<input name="name" required></label>
+      <label>Email<input name="email" type="email" required></label>
+      <label>Message<textarea name="message" rows="5" required></textarea></label>
+      <button class="btn" type="submit">Send message</button>
+    </form>
+  </section>
+</main>
+<footer>© <span id="yr"></span> Vineeth</footer>
+
+<script>
+const EMAIL = "2024cs0115@svce.ac.in";
+
+// EDIT THIS LIST: put your real projects here
+const PROJECTS = [
+  {title:"Campus Eats",summary:"Food-ordering app for a college canteen with live order status.",tags:["React","Node.js","MongoDB"],github:"https://github.com/your-username/campus-eats",year:2026},
+  {title:"Expense Tracker",summary:"Tracks spending by category with monthly charts.",tags:["JavaScript","Express","PostgreSQL"],github:"https://github.com/your-username/expense-tracker",year:2025},
+  {title:"Study Planner",summary:"Weekly timetable and exam countdown.",tags:["HTML","CSS","JavaScript"],github:"https://github.com/your-username/study-planner",year:2025}
+];
+
+const mail = document.getElementById("mail");
+mail.textContent = EMAIL;
+mail.href = "mailto:" + EMAIL;
+
+const grid = document.getElementById("grid");
+const filters = document.getElementById("filters");
+let active = "All";
+
+function render() {
+  const list = active === "All" ? PROJECTS : PROJECTS.filter(p => p.tags.includes(active));
+  grid.innerHTML = list.map(p => `
+    <article class="card">
+      <small>${p.year}</small>
+      <h3>${p.title}</h3>
+      <p>${p.summary}</p>
+      <span class="tags">${p.tags.join(", ")}</span>
+      <a href="${p.github}" target="_blank" rel="noopener">View code</a>
+    </article>`).join("");
+}
+function renderFilters() {
+  const tags = ["All", ...new Set(PROJECTS.flatMap(p => p.tags))];
+  filters.innerHTML = tags.map(t => `<button class="chip" aria-pressed="${t===active}" data-tag="${t}">${t}</button>`).join("");
+}
+filters.addEventListener("click", e => {
+  const b = e.target.closest("[data-tag]");
+  if (!b) return;
+  active = b.dataset.tag;
+  renderFilters(); render();
+});
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(e.target));
+  location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Portfolio message from " + d.name) +
+    "&body=" + encodeURIComponent(d.message + "\n\nReply to: " + d.email);
+});
+document.getElementById("yr").textContent = new Date().getFullYear();
+renderFilters(); render();
+</script>
+</body>
+</html>
